@@ -344,4 +344,8 @@ def update_graph(selected_user, selected_muscle, selected_exercise):
 
 
 if __name__ == '__main__':
-    app.run(debug=False, host='0.0.0.0', port=8080)
+    app.run(
+        debug=False,
+        host='0.0.0.0',
+        port=int(os.environ.get('GYM_DASHBOARD_PORT', '8082')),
+    )
