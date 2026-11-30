@@ -5,7 +5,7 @@ cd ~/projects/gym-statistics || exit
 
 # Функция для запуска бота
 start_bot() {
-    if pgrep -f "python3 main.py --bot gym" > /dev/null; then
+    if pgrep -f -x "python3 main.py --bot gym" > /dev/null; then
         echo "Gym-бот уже запущен."
     else
         nohup python3 main.py --bot gym > gym_bot.log 2>&1 &
@@ -15,7 +15,7 @@ start_bot() {
 
 # Функция для запуска дашборда
 start_dashboard() {
-    if pgrep -f "python3 dashboard.py --bot gym" > /dev/null; then
+    if pgrep -f -x "python3 dashboard.py --bot gym" > /dev/null; then
         echo "Gym-дашборд уже запущен."
     else
         nohup python3 dashboard.py --bot gym > gym_dashboard.log 2>&1 &
@@ -25,7 +25,7 @@ start_dashboard() {
 
 # Функция для авто-коммитов
 start_autocommit() {
-    if pgrep -f "gym_autocommit.sh" > /dev/null; then
+    if pgrep -f -x "/bin/bash ./gym_autocommit.sh" > /dev/null; then
         echo "Gym-автокоммиты уже запущены."
     else
         cat > gym_autocommit.sh << 'EOL'
@@ -47,9 +47,9 @@ EOL
 
 # Останавливаем все процессы Gym-бота
 stop_all() {
-    pkill -f "python3 main.py --bot gym"
-    pkill -f "python3 dashboard.py --bot gym"
-    pkill -f "gym_autocommit.sh"
+    pkill -f -x "python3 main.py --bot gym"
+    pkill -f -x "python3 dashboard.py --bot gym"
+    pkill -f -x "/bin/bash ./gym_autocommit.sh"
     echo "Все процессы Gym-бота остановлены."
 }
 
