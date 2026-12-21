@@ -305,7 +305,7 @@ async def input_reps(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
             f"Подходы: {len(reps_list)}, повторения: {', '.join(map(str, reps_list))}\n"
             "Нажмите /start для новой записи."
             "\nНажмите /delete_last для удаления последнего подхода"
-            "\nГрафики с прогрессом вы можете посмотреть на http://193.108.54.176:8080/"
+            "\nГрафики с прогрессом вы можете посмотреть на https://gym.v0r0bi0v.com/"
         )
         return ConversationHandler.END
     except ValueError:
