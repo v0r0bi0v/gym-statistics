@@ -1,4 +1,5 @@
 import logging
+import os
 import pandas as pd
 import json
 from copy import deepcopy
@@ -16,6 +17,9 @@ import pytz
 import ast
 
 timezone = pytz.timezone('Europe/Moscow')
+GYM_DASHBOARD_URL = os.getenv(
+    "GYM_DASHBOARD_URL", "https://gym.v0r0bi0v.com"
+).strip()
 
 # Настройка логирования
 logging.basicConfig(
@@ -305,7 +309,7 @@ async def input_reps(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
             f"Подходы: {len(reps_list)}, повторения: {', '.join(map(str, reps_list))}\n"
             "Нажмите /start для новой записи."
             "\nНажмите /delete_last для удаления последнего подхода"
-            "\nГрафики с прогрессом вы можете посмотреть на https://gym.v0r0bi0v.com/"
+            f"\nГрафики с прогрессом вы можете посмотреть на {GYM_DASHBOARD_URL}"
         )
         return ConversationHandler.END
     except ValueError:
